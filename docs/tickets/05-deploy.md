@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Repo imported in Vercel, `SUPABASE_URL` and `SUPABASE_SECRET_KEY` set there
-- [ ] Creating a deck on the live URL works
+- [x] Repo imported in Vercel, `SUPABASE_URL` and `SUPABASE_SECRET_KEY` set there
+- [x] Creating a deck on the live URL works
