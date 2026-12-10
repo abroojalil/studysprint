@@ -27,14 +27,14 @@ export function CardForm({ action, submitLabel, front = "", back = "" }: Props) 
     <form action={formAction} className="space-y-2">
       <label className="block">
         Front (question)
-        <input name="front" defaultValue={state.front ?? front} className="w-full rounded border px-3 py-2" />
+        <input name="front" defaultValue={state.front ?? front} className="field" />
       </label>
       <label className="block">
         Back (answer)
-        <input name="back" defaultValue={state.back ?? back} className="w-full rounded border px-3 py-2" />
+        <input name="back" defaultValue={state.back ?? back} className="field" />
       </label>
-      {state.error && <p role="alert" className="text-red-700">{state.error}</p>}
-      <button disabled={pending} className="rounded border px-4 py-2">{submitLabel}</button>
+      {state.error && <p role="alert" className="error">{state.error}</p>}
+      <button disabled={pending} className="btn">{submitLabel}</button>
     </form>
   );
 }

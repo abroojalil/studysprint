@@ -12,8 +12,11 @@ export default async function Home() {
   if (error) throw new Error(error.message);
 
   return (
-    <main className="mx-auto max-w-xl space-y-6 p-4">
-      <h1 className="text-2xl font-bold">StudySprint</h1>
+    <main className="page">
+      <header>
+        <h1>StudySprint</h1>
+        <p className="text-muted">Pick a deck and practise your weakest cards first.</p>
+      </header>
       <DeckForm />
       {decks.length === 0 ? (
         <p>No decks yet. Create your first one.</p>
@@ -21,7 +24,7 @@ export default async function Home() {
         <ul className="space-y-2">
           {decks.map((deck) => (
             <li key={deck.id}>
-              <Link href={`/decks/${deck.id}`} className="block rounded border px-3 py-2">
+              <Link href={`/decks/${deck.id}`} className="panel block break-words font-bold hover:border-accent">
                 {deck.name}
               </Link>
             </li>

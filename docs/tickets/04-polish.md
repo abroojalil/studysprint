@@ -4,7 +4,7 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] All three screens usable at 375 px width
 - [ ] Card flips to show the answer

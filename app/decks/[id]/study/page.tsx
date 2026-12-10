@@ -17,9 +17,9 @@ export default async function StudyPage({ params }: { params: Promise<{ id: stri
   if (error) throw new Error(error.message);
 
   return (
-    <main className="mx-auto max-w-xl space-y-6 p-4">
-      <Link href={`/decks/${deck.id}`} className="underline">Back to deck</Link>
-      <h1 className="break-words text-2xl font-bold">Study: {deck.name}</h1>
+    <main className="page">
+      <Link href={`/decks/${deck.id}`} className="link">Back to deck</Link>
+      <h1>Study: {deck.name}</h1>
       {cards.length === 0 ? <p>Add a card first</p> : <Session deckId={deck.id} cards={studyOrder(cards)} />}
     </main>
   );

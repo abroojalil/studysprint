@@ -21,20 +21,20 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
   const counts = countByBox(cards);
 
   return (
-    <main className="mx-auto max-w-xl space-y-6 p-4">
-      <Link href="/" className="underline">All decks</Link>
-      <h1 className="break-words text-2xl font-bold">{deck.name}</h1>
-      <dl className="grid grid-cols-5 gap-2 text-center">
+    <main className="page">
+      <Link href="/" className="link">All decks</Link>
+      <h1>{deck.name}</h1>
+      <dl className="panel grid grid-cols-5 divide-x divide-line px-0 text-center">
         {BOXES.map((box, i) => (
-          <div key={box} className="rounded border p-2">
-            <dt className="text-sm">Box {box}</dt>
-            <dd className="text-xl font-bold">{counts[i]}</dd>
+          <div key={box}>
+            <dt className="text-sm text-muted">Box {box}</dt>
+            <dd className="font-display text-2xl font-bold">{counts[i]}</dd>
           </div>
         ))}
       </dl>
-      <Link href={`/decks/${deck.id}/study`} className="inline-block rounded border px-4 py-2">Study deck</Link>
+      <Link href={`/decks/${deck.id}/study`} className="btn btn-primary">Study deck</Link>
       <CardForm action={addCard.bind(null, deck.id)} submitLabel="Add card" />
-      <ul className="space-y-2">
+      <ul className="space-y-3">
         {cards.map((card) => (
           <CardItem key={card.id} deckId={deck.id} card={card} />
         ))}
