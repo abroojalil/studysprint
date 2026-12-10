@@ -32,6 +32,7 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
           </div>
         ))}
       </dl>
+      <Link href={`/decks/${deck.id}/study`} className="inline-block rounded border px-4 py-2">Study deck</Link>
       <CardForm action={addCard.bind(null, deck.id)} submitLabel="Add card" />
       <ul className="space-y-2">
         {cards.map((card) => (

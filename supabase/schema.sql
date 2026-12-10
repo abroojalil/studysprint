@@ -19,3 +19,6 @@ create table cards (
 -- Only the server (with the secret key) can read and write.
 alter table decks enable row level security;
 alter table cards enable row level security;
+
+-- New Supabase projects do not always grant new tables to the API roles.
+grant select, insert, update, delete on decks, cards to service_role;
