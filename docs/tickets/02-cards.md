@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Card validation with tests: empty front or back, 201 characters rejected, 200 accepted, trimmed
 - [ ] New cards show Box 1

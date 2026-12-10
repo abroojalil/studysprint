@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Next.js, TypeScript, Tailwind and Vitest set up; `npm test`, `npm run lint`, `npm run build` pass
 - [ ] SQL for both tables, RLS on, unique deck name ignoring case, in `supabase/schema.sql`

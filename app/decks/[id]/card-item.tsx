@@ -7,12 +7,12 @@ type Card = { id: string; front: string; back: string; box: number };
 
 export function CardItem({ deckId, card }: { deckId: string; card: Card }) {
   return (
-    <li className="space-y-2 rounded border p-3">
-      <p className="text-sm">Box {card.box}</p>
-      <p className="break-words font-medium">{card.front}</p>
+    <li className="panel space-y-2">
+      <p className="text-sm text-muted">Box {card.box}</p>
+      <p className="break-words font-bold">{card.front}</p>
       <p className="break-words">{card.back}</p>
       <details>
-        <summary className="cursor-pointer">Edit</summary>
+        <summary className="link">Edit</summary>
         <CardForm
           key={`${card.front}|${card.back}`}
           action={updateCard.bind(null, deckId, card.id)}
@@ -27,7 +27,7 @@ export function CardItem({ deckId, card }: { deckId: string; card: Card }) {
           if (!confirm("Delete this card?")) event.preventDefault();
         }}
       >
-        <button className="underline">Delete</button>
+        <button className="link text-danger">Delete</button>
       </form>
     </li>
   );

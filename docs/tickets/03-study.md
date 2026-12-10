@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Tests first for the Leitner module: box moves (including box 5 and wrong from box 4), study order, session queue
 - [ ] Every answer is saved immediately
