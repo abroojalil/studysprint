@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerQueue, countByBox, nextBox, studyOrder } from "./leitner";
+import { answerQueue, countByBox, nextBox, progressPercent, studyOrder } from "./leitner";
 
 describe("nextBox", () => {
   it("moves a box 2 card to box 3 when answered correctly", () => {
@@ -51,5 +51,23 @@ describe("answerQueue", () => {
 describe("countByBox", () => {
   it("counts the cards in each of the five boxes", () => {
     expect(countByBox([{ box: 1 }, { box: 3 }, { box: 1 }, { box: 5 }])).toEqual([2, 0, 1, 0, 1]);
+  });
+});
+
+describe("progressPercent", () => {
+  it("is 0 when every card is in box 1", () => {
+    expect(progressPercent([{ box: 1 }, { box: 1 }])).toBe(0);
+  });
+
+  it("is 100 when every card is in box 5", () => {
+    expect(progressPercent([{ box: 5 }])).toBe(100);
+  });
+
+  it("averages how far the cards have climbed", () => {
+    expect(progressPercent([{ box: 1 }, { box: 3 }])).toBe(25);
+  });
+
+  it("is 0 for a deck with no cards", () => {
+    expect(progressPercent([])).toBe(0);
   });
 });

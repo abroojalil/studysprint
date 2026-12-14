@@ -66,6 +66,10 @@ A small web app. The student creates decks, adds cards (front = question, back =
 - Adding and managing cards are folded away. "Add a card" starts open when the deck is empty.
 - Editing a card offers "Save" and "Cancel".
 
+**Deck tiles**
+- Decks show as tiles, two per row on wide screens, one on a phone.
+- Each tile and the deck page show one progress bar: box 1 counts as 0%, box 5 as 100%, averaged over the cards.
+
 **General**
 - Every screen is usable at 375 px width.
 - Validation happens on the server.

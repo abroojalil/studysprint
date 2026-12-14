@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BOXES, countByBox } from "@/lib/leitner";
+import { ProgressBar } from "@/app/progress-bar";
+import { BOXES, countByBox, progressPercent } from "@/lib/leitner";
 import { db } from "@/lib/supabase";
 import { addCard } from "./actions";
 import { CardForm } from "./card-form";
@@ -38,6 +39,9 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
       )}
 
       <section aria-label="Progress" className="panel px-0">
+        <div className="mb-4 px-4">
+          <ProgressBar percent={progressPercent(cards)} label="Deck progress" />
+        </div>
         <div className="flex justify-between px-4 text-sm text-muted">
           <span>Needs practice</span>
           <span>Known</span>
