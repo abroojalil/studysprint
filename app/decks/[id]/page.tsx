@@ -5,6 +5,7 @@ import { db } from "@/lib/supabase";
 import { addCard } from "./actions";
 import { CardForm } from "./card-form";
 import { CardItem } from "./card-item";
+import { Section } from "./section";
 
 export default async function DeckPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,22 +24,47 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
   return (
     <main className="page">
       <Link href="/" className="link">All decks</Link>
-      <h1>{deck.name}</h1>
-      <dl className="panel grid grid-cols-5 divide-x divide-line px-0 text-center">
-        {BOXES.map((box, i) => (
-          <div key={box}>
-            <dt className="text-sm text-muted">Box {box}</dt>
-            <dd className="font-display text-2xl font-bold">{counts[i]}</dd>
-          </div>
-        ))}
-      </dl>
-      <Link href={`/decks/${deck.id}/study`} className="btn btn-primary">Study deck</Link>
-      <CardForm action={addCard.bind(null, deck.id)} submitLabel="Add card" />
-      <ul className="space-y-3">
-        {cards.map((card) => (
-          <CardItem key={card.id} deckId={deck.id} card={card} />
-        ))}
-      </ul>
+      <header>
+        <h1>{deck.name}</h1>
+        <p className="text-muted">{cards.length === 1 ? "1 card" : `${cards.length} cards`}</p>
+      </header>
+
+      {cards.length === 0 ? (
+        <p>Add your first card below, then you can study.</p>
+      ) : (
+        <Link href={`/decks/${deck.id}/study`} className="btn btn-primary block w-full py-4 text-center text-xl">
+          Study now
+        </Link>
+      )}
+
+      <section aria-label="Progress" className="panel px-0">
+        <div className="flex justify-between px-4 text-sm text-muted">
+          <span>Needs practice</span>
+          <span>Known</span>
+        </div>
+        <dl className="mt-2 grid grid-cols-5 divide-x divide-line text-center">
+          {BOXES.map((box, i) => (
+            <div key={box}>
+              <dt className="text-sm text-muted">Box {box}</dt>
+              <dd className="font-display text-2xl font-bold">{counts[i]}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <Section title="Add a card" startOpen={cards.length === 0}>
+        <CardForm action={addCard.bind(null, deck.id)} submitLabel="Add card" />
+      </Section>
+
+      {cards.length > 0 && (
+        <Section title={`Manage cards (${cards.length})`}>
+          <ul className="divide-y divide-line">
+            {cards.map((card) => (
+              <CardItem key={card.id} deckId={deck.id} card={card} />
+            ))}
+          </ul>
+        </Section>
+      )}
     </main>
   );
 }
