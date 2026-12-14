@@ -60,6 +60,12 @@ A small web app. The student creates decks, adds cards (front = question, back =
 - After the last card is answered "Got it", a finished message shows with a link back to the deck.
 - Studying a deck with no cards shows "Add a card first".
 
+**Layout: study first**
+- The deck page shows "Study now" above the card list and forms.
+- Each deck with cards has a "Study" button on the home page.
+- Adding and managing cards are folded away. "Add a card" starts open when the deck is empty.
+- Editing a card offers "Save" and "Cancel".
+
 **General**
 - Every screen is usable at 375 px width.
 - Validation happens on the server.

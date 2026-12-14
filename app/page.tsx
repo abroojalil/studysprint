@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const { data: decks, error } = await db()
     .from("decks")
-    .select("id, name")
+    .select("id, name, cards(count)")
     .order("created_at");
   if (error) throw new Error(error.message);
 
@@ -22,13 +22,22 @@ export default async function Home() {
         <p>No decks yet. Create your first one.</p>
       ) : (
         <ul className="space-y-2">
-          {decks.map((deck) => (
-            <li key={deck.id}>
-              <Link href={`/decks/${deck.id}`} className="panel block break-words font-bold hover:border-accent">
-                {deck.name}
-              </Link>
-            </li>
-          ))}
+          {decks.map((deck) => {
+            const count = deck.cards[0]?.count ?? 0;
+            return (
+              <li key={deck.id} className="panel flex items-center gap-3">
+                <Link href={`/decks/${deck.id}`} className="min-w-0 flex-1">
+                  <span className="block break-words font-bold">{deck.name}</span>
+                  <span className="text-sm text-muted">{count === 1 ? "1 card" : `${count} cards`}</span>
+                </Link>
+                {count > 0 && (
+                  <Link href={`/decks/${deck.id}/study`} aria-label={`Study ${deck.name}`} className="btn btn-primary">
+                    Study
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </main>
